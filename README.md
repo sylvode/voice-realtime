@@ -22,7 +22,7 @@ voice_talk_realtime/
 │   ├── index.html          # Single-file demo with PTT + VAD
 │   ├── style.css           # Dark theme, responsive layout
 │   └── js/                 # Audio worklet processors
-├── prx-plugin/             # OpenPRX WASM plugin (signaling only)
+├── prx-plugin/             # PRX WASM plugin (signaling only)
 │   ├── plugin.toml         # Plugin manifest
 │   ├── Cargo.toml
 │   └── src/lib.rs          # PDK exports: get_spec(), execute()
@@ -35,7 +35,7 @@ voice_talk_realtime/
 | Component | Target | Purpose |
 |-----------|--------|---------|
 | `voice_talk_realtime` (root) | `wasm32-unknown-unknown` via wasm-pack | Browser library — WebSocket, audio capture/playback, UI bindings |
-| `prx-plugin/` | `wasm32-unknown-unknown` via cargo | OpenPRX plugin — returns session config (WebSocket URL, auth, voice settings). No audio processing. |
+| `prx-plugin/` | `wasm32-unknown-unknown` via cargo | PRX plugin — returns session config (WebSocket URL, auth, voice settings). No audio processing. |
 
 ## Supported providers
 
@@ -61,7 +61,7 @@ wasm-pack build --target web --release
 #   voice_talk_realtime.d.ts
 ```
 
-### OpenPRX plugin
+### PRX plugin
 
 ```bash
 cd prx-plugin
@@ -120,7 +120,7 @@ const event = client.poll_event();
 client.disconnect();
 ```
 
-### OpenPRX plugin
+### PRX plugin
 
 The plugin exposes a `voice_session` tool that returns connection configuration:
 
